@@ -9,5 +9,13 @@ class BalancedParentheses:
     def balanced_append(self, data):
         return self.lst.append(data)
 
-    def checker():
-        
+    def checker(self, data):
+        for c in data:
+            if c == "(":
+                if 
+            if c == "[":
+            if c == "{":
+
+
+BP = BalancedParentheses()
+BP.balanced_append("(a[s{da}sd]d)")
