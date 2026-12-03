@@ -25,5 +25,10 @@ class Stack:
         else:
             current = self.head.data
             self.head = self.head.next
-            self.size -= 1
-            return current
+        self.size -= 1
+        return current
+
+    def is_empty(self):
+        if self.head is None:
+            return True
+        return False

@@ -1,23 +1,29 @@
-class BalancedParentheses:
-    def __init__(self, data=""):
-        self.lst = []
-        if data is None:
-            self.data = ""
-        else:
-            self.data = data
-
-    def balanced_append(self, data):
-        return self.lst.append(data)
-
-    def checker(self, data):
-        openers = "([{"
-        closer = ")]}"
-        for c in data:
-            if c == openers:
-                
-                for x in data:
-                    if 
+from stack import Stack
 
 
-BP = BalancedParentheses()
-BP.balanced_append("(a[s{da}sd]d)")
+def checker(data):
+    s = Stack()
+    openers = "([{"
+    closer = ")]}"
+    for c in data:
+        if c in openers:
+            s.push(c)
+        elif c in closer:
+            if s.is_empty():
+                return False
+            top = s.pop()
+            if top == "(" and c != ")":
+                return False
+            elif top == "{" and c != "}":
+                return False
+            elif top == "[" and c != "]":
+                return False
+    return (s.is_empty())
+
+
+print(checker("{[]}"))    # True
+print(checker("{[}"))     # False
+print(checker("((("))     # False
+print(checker("())"))     # False
+print(checker("({[]})"))  # True
+print(checker(""))        # True
