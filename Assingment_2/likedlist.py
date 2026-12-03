@@ -46,6 +46,18 @@ class LinkedList:
     def __iter__(self):
         return LinkIter(self.head)
 
+    def reverse_list(self):
+        if self.head is None:
+            return None
+        prev = None
+        current = self.head
+        while current is not None:
+            next_node = current.next
+            current.next = prev
+            prev = current
+            current = next_node
+        self.head = prev
+
 
 class LinkIter:
     def __init__(self, head):
@@ -66,3 +78,6 @@ lst.append(10)
 lst.append(20)
 lst.append(30)
 lst.to_list()
+lst.print_list()
+lst.reverse_list()
+lst.print_list()

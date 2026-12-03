@@ -1,4 +1,4 @@
-def count(s,c):
+def count(s, c):
     if len(s) <= 0:
         return 0
     if s[0] == c:
