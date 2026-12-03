@@ -10,11 +10,13 @@ class BalancedParentheses:
         return self.lst.append(data)
 
     def checker(self, data):
+        openers = "([{"
+        closer = ")]}"
         for c in data:
-            if c == "(":
-                if 
-            if c == "[":
-            if c == "{":
+            if c == openers:
+                
+                for x in data:
+                    if 
 
 
 BP = BalancedParentheses()
