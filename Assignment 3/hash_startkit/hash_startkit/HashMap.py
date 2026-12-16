@@ -53,7 +53,7 @@ class HashMap:
         for char in str:
             result += ord(char) + (result * 31)
 
-        return result    
+        return result
 
     # Increase table size. The size is always a prime number
     def rehash(self):
