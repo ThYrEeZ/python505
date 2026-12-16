@@ -1,0 +1,93 @@
+Provided
+__str__ { 6 7 12 14 15 23 29 30 32 37 }
+
+Mandatory
+dot printout
+graph BST {
+   23 -- 12
+   12 -- 6
+   6 -- 7
+   12 -- 15
+   15 -- 14
+   23 -- 37
+   37 -- 30
+   30 -- 29
+   30 -- 32
+}
+search(30) True
+search(31) False
+size 10
+max_depth 4
+lr_inorder [6, 7, 12, 14, 15, 23, 29, 30, 32, 37]
+rl_postorder [32, 29, 30, 37, 14, 15, 7, 6, 12, 23]
+
+VG Exercise
+
+delete(6) True
+delete(8) False
+delete(37) True
+delete(23) True
+size 7
+max_depth 4
+dot printout after delete
+graph BST {
+   15 -- 12
+   12 -- 7
+   12 -- 14
+   15 -- 32
+   32 -- 30
+   30 -- 29
+}
+pretty dot printout
+graph BST {
+   12 -- 7
+   15 -- 12
+   12 -- 14
+   30 -- 29
+   C12 [style=invis, width=0, label="  "]
+   30 -- C12 [style=invis];
+   R12 [style=invis, width=0, label="   "]
+   30 -- R12 [style=invis];
+   32 -- 30
+   C13 [style=invis, width=0, label="  "]
+   32 -- C13 [style=invis];
+   R13 [style=invis, width=0, label="   "]
+   32 -- R13 [style=invis];
+   15 -- 32
+}
+graph BST {
+   8 -- 5
+   71 -- 8
+   27 -- 22
+   8 -- 27
+   30 -- 28
+   C29 [style=invis, width=0, label="  "]
+   30 -- C29 [style=invis];
+   R29 [style=invis, width=0, label="   "]
+   30 -- R29 [style=invis];
+   37 -- 30
+   C30 [style=invis, width=0, label="  "]
+   37 -- C30 [style=invis];
+   R30 [style=invis, width=0, label="   "]
+   37 -- R30 [style=invis];
+   43 -- 37
+   61 -- 43
+   43 -- 46
+   L34 [style=invis, width=0, label="     "]
+   46 -- L34 [style=invis];
+   C34 [style=invis, width=0, label="  "]
+   46 -- C34 [style=invis];
+   46 -- 57
+   27 -- 61
+   70 -- 69
+   C40 [style=invis, width=0, label="  "]
+   70 -- C40 [style=invis];
+   R40 [style=invis, width=0, label="   "]
+   70 -- R40 [style=invis];
+   61 -- 70
+   94 -- 88
+   98 -- 94
+   94 -- 96
+   71 -- 98
+   98 -- 100
+}
