@@ -32,22 +32,72 @@ class BstNode:
         return txt
 
     def dot(self, parent):
-        pass
+        string = ""
+        if parent is not None:
+            string += str(parent) + " -- " + str(self.value) + ";\n"
+        if self.left is not None:
+            string += self.left.dot(self.value)
+        if self.right is not None:
+            string += self.right.dot(self.value)
+        return string
 
     def search(self, val):
-        pass
+        if self.value == val:
+            return self.value
+
+        if val < self.value:
+            if self.left is None:
+                return False
+            else:
+                return self.left.search(val)
+        elif val > self.value:
+            if self.right is None:
+                return False
+            else:
+                return self.right.search(val)
 
     def count(self):
-        pass
+        count = 1
+        if self.value is None:
+            return 0
+        else:
+            if self.left is not None:
+                count += self.left.count()
+            if self.right is not None:
+                count += self.right.count()
+        return count
 
     def max_depth(self):
-        pass
+        left = 0
+        right = 0
+        if self.value is None:
+            return 0
+        else:
+            if self.left is not None:
+                left = self.left.max_depth()
+            if self.right is not None:
+                right = self.right.max_depth()
+        return max(left, right) + 1
 
     def lr_inorder(self, lst):
-        pass
+        if self.value is None:
+            return 0
+        else:
+            if self.left is not None:
+                self.left.lr_inorder(lst)
+            lst.append(self.value)
+            if self.right is not None:
+                self.right.lr_inorder(lst)
 
     def rl_postorder(self, lst):
-        pass
+        if self.value is None:
+            return 0
+        else:
+            if self.right is not None:
+                self.right.rl_postorder(lst)
+            if self.left is not None:
+                self.left.rl_postorder(lst)
+            lst.append(self.value)
 
     # VG Exercises
     # Find node X to be deleted

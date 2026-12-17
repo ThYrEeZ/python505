@@ -14,35 +14,17 @@ for pair in dict.items():
     map.put(pair[0], pair[1])
 print("Size:", map.get_size())
 print("Capacity:", map.get_capacity())
+print(map.__str__())
 
-# Update certain values
+#Update certain values
 print("Update certain values")
 for pair in updates.items():
     map.put(pair[0], pair[1])
-print(map)
 
-# Look up values
+#Look up values
 print("\nLooking up certain values")
 print("Look up Jonas", map.get("Jonas"))
 print("Look up Samuel", map.get("Samuel"))
 print("Look up Daniel", map.get("Daniel"))
 
-# Remove key/value pairs
-remove = ["Mamma", "Pappa", "Morre", "Hampus", "Kia", "Adam",
-          "Maria", "Carina", "Ida", "Daniel"]
-lookup = ["Jonas", "Samuel", "David", "Johanna", "Pappa"]
-print("\nRemove certain values")
-for name in remove:
-    print(f"Remove {name}:", map.remove(name))
-for name in lookup:
-    print(f"Looking up {name}: ", map.get(name))
-
-# Final diagnistics
-print("\nSize:", map.get_size())
-print("Capacity:", map.get_capacity())
-print(map)
-
-# as_list
-tuples = map.as_list()
-print("\nPair count:", map.get_size())
-print(tuples)
+print(map.as_list())
